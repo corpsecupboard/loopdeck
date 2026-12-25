@@ -1,0 +1,17 @@
+name: Build Loopdeck
+on: [push, workflow_dispatch]
+
+jobs:
+  windows:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure
+        run: cmake -B build -A x64
+      - name: Build
+        run: cmake --build build --config Release --parallel
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Loopdeck-Windows
+          path: build/Loopdeck_artefacts/Release/
+          if-no-files-found: error
